@@ -42,7 +42,7 @@ jobs:
           path: QuadernoCompanion-v2.5.2.apk
 
   build-ios:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 15
     steps:
       - name: Checkout repository
