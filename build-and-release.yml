@@ -1,0 +1,113 @@
+name: Build & Release Quaderno A4 Companion (Android + iOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Run Unit Tests & Build Android APK
+        working-directory: android
+        run: |
+          gradle testDebugUnitTest assembleDebug --no-daemon --console=plain
+          cp app/build/outputs/apk/debug/app-debug.apk ../QuadernoCompanion-v2.5.2.apk
+          ls -lh ../QuadernoCompanion-v2.5.2.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuadernoCompanion-Android-v2.5.2-apk
+          path: QuadernoCompanion-v2.5.2.apk
+
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer && xcodebuild -version
+
+      - name: Build Unsigned iOS / iPadOS Release .app
+        working-directory: ios
+        run: |
+          set +e
+          xcodebuild \
+            -project QuadernoCompanion.xcodeproj \
+            -scheme QuadernoCompanion \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=NO \
+            clean build 2>&1 | tee xcodebuild.log
+          STATUS=${PIPESTATUS[0]}
+          if [ "$STATUS" -ne 0 ]; then
+            echo "========== COMPILER ERRORS =========="
+            grep -nE "error:" xcodebuild.log | head -n 40
+            exit "$STATUS"
+          fi
+
+      - name: Package Unsigned IPA (iPhone & iPad Universal)
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/QuadernoCompanion.app Payload/
+          zip -r -9 ../QuadernoCompanion-iOS-v2.5.2-unsigned.ipa Payload
+          ls -lh ../QuadernoCompanion-iOS-v2.5.2-unsigned.ipa
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuadernoCompanion-iOS-v2.5.2-unsigned-ipa
+          path: QuadernoCompanion-iOS-v2.5.2-unsigned.ipa
+
+  publish-release:
+    needs: [ build-android, build-ios ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: QuadernoCompanion-Android-v2.5.2-apk
+          path: release-assets
+
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: QuadernoCompanion-iOS-v2.5.2-unsigned-ipa
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/QuadernoCompanion-v2.5.2.apk
+            release-assets/QuadernoCompanion-iOS-v2.5.2-unsigned.ipa
