@@ -1,0 +1,399 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		27FAE8F1C5D91A9111578BBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 382039EAE3932F5FB85EED8F /* Assets.xcassets */; };
+		72BA9109F757EED67C79068E /* A4PdfRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40DAD0F220449BA3109BB8C /* A4PdfRenderer.swift */; };
+		FF2B7E9EC60FC65562782AC2 /* EpubToPdfConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968A28155C06F35CC5A2CD11 /* EpubToPdfConverter.swift */; };
+		30FA974F0EA42F2A68D2925D /* PdfCompressor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DD9583991526FF8CDDE032 /* PdfCompressor.swift */; };
+		EED9B70C9465582B5661B7CC /* WebToPdfConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7426A91F045AE0CA85C92251 /* WebToPdfConverter.swift */; };
+		D92C9A9779207ABFE3C9BD9E /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C7330B2DEFCA46E02AD252 /* L10n.swift */; };
+		12575E806F42804DABD3B71D /* QuadernoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9C75D70927375AB5233872 /* QuadernoModels.swift */; };
+		3CF6A3DF6BD0B0785DCD058D /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE4A63AC3B95B28C0ADAC2 /* SettingsStore.swift */; };
+		24574E4C2422A0163D5118E0 /* HyperlinkedNotebookGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2151ADF2B2989CE875FA9E9 /* HyperlinkedNotebookGenerator.swift */; };
+		28031AB5ACA53C356F65725C /* NotesExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92537BAA50EBAFD46280E944 /* NotesExtractor.swift */; };
+		74B291B2ECFFC21DEDF92F99 /* BigUInt.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9E3970DD3CE0679376090F /* BigUInt.swift */; };
+		E57185A908DC6CC8C1D5930B /* DeviceConnectivityHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E4E0317646734A0007C0C0 /* DeviceConnectivityHelpers.swift */; };
+		7A5DBAB574A719E9801F2901 /* MultilingualSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6485F762D128510D102E8716 /* MultilingualSearch.swift */; };
+		5C38094DAF3DB03F80C75031 /* QuadernoClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F59173E1DBF25CE67EA583 /* QuadernoClient.swift */; };
+		0980D6D8F100D23051C41B99 /* QuadernoCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFB36BB1B7F01A48983DB41 /* QuadernoCrypto.swift */; };
+		A3BEF1CF78830687DAA305D8 /* QuadernoDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022C09EC6860A70700528512 /* QuadernoDiscovery.swift */; };
+		D1CEEC74D497816B103B904F /* QuadernoCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54241D396BA6DD40B901C85C /* QuadernoCompanionApp.swift */; };
+		A8B2BB31950F19F430F22CC4 /* CloudSyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364F4510B9B5694EE0336765 /* CloudSyncEngine.swift */; };
+		0811E9CBBC2297D6ED72ECD1 /* QuadernoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990B872AEA460E6111733D05 /* QuadernoViewModel.swift */; };
+		B16BDD5CD948C8AFC9E2C610 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7217D0A675CD9D71A6935C40 /* ConnectView.swift */; };
+		9967A1BBF5585C69310D6C9C /* ConvertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBDEBF64EF9716DC62080054 /* ConvertView.swift */; };
+		215EFEF4FD74FD616353FB42 /* FilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3AFE09F1D32206D7657CD8F /* FilesView.swift */; };
+		F9A3235CDA2FA0823741B6DC /* LiveColorMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E9398487A0954854CA9786 /* LiveColorMonitorView.swift */; };
+		48E9CC1F033ECCA00D6B0B75 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B48350C0F59F1E536CBB3C /* MainTabView.swift */; };
+		F76DD3A270B1F23080522BC5 /* NotebookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1EC0D6D213069B38FD57D3 /* NotebookView.swift */; };
+		BE4D1804604BFB7CB874E9CE /* NotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61B4578D817F717908315DD7 /* NotesView.swift */; };
+		578E5508D04E57FB3C62C503 /* SyncView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E51A76BD1D04B35D432653 /* SyncView.swift */; };
+		E31890D348A06928293E4249 /* ThemeAndControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF93EE869ED238975F785AD /* ThemeAndControls.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D9730C12B890D116AC692E1F /* QuadernoCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuadernoCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6A2CA5EF9649B459053A2D9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		382039EAE3932F5FB85EED8F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C40DAD0F220449BA3109BB8C /* A4PdfRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A4PdfRenderer.swift; sourceTree = "<group>"; };
+		968A28155C06F35CC5A2CD11 /* EpubToPdfConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpubToPdfConverter.swift; sourceTree = "<group>"; };
+		77DD9583991526FF8CDDE032 /* PdfCompressor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PdfCompressor.swift; sourceTree = "<group>"; };
+		7426A91F045AE0CA85C92251 /* WebToPdfConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebToPdfConverter.swift; sourceTree = "<group>"; };
+		F0C7330B2DEFCA46E02AD252 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		4B9C75D70927375AB5233872 /* QuadernoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadernoModels.swift; sourceTree = "<group>"; };
+		8CCE4A63AC3B95B28C0ADAC2 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		D2151ADF2B2989CE875FA9E9 /* HyperlinkedNotebookGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HyperlinkedNotebookGenerator.swift; sourceTree = "<group>"; };
+		92537BAA50EBAFD46280E944 /* NotesExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesExtractor.swift; sourceTree = "<group>"; };
+		AB9E3970DD3CE0679376090F /* BigUInt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BigUInt.swift; sourceTree = "<group>"; };
+		74E4E0317646734A0007C0C0 /* DeviceConnectivityHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceConnectivityHelpers.swift; sourceTree = "<group>"; };
+		6485F762D128510D102E8716 /* MultilingualSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilingualSearch.swift; sourceTree = "<group>"; };
+		D1F59173E1DBF25CE67EA583 /* QuadernoClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadernoClient.swift; sourceTree = "<group>"; };
+		CEFB36BB1B7F01A48983DB41 /* QuadernoCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadernoCrypto.swift; sourceTree = "<group>"; };
+		022C09EC6860A70700528512 /* QuadernoDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadernoDiscovery.swift; sourceTree = "<group>"; };
+		54241D396BA6DD40B901C85C /* QuadernoCompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadernoCompanionApp.swift; sourceTree = "<group>"; };
+		364F4510B9B5694EE0336765 /* CloudSyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncEngine.swift; sourceTree = "<group>"; };
+		990B872AEA460E6111733D05 /* QuadernoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadernoViewModel.swift; sourceTree = "<group>"; };
+		7217D0A675CD9D71A6935C40 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
+		CBDEBF64EF9716DC62080054 /* ConvertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConvertView.swift; sourceTree = "<group>"; };
+		F3AFE09F1D32206D7657CD8F /* FilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesView.swift; sourceTree = "<group>"; };
+		09E9398487A0954854CA9786 /* LiveColorMonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveColorMonitorView.swift; sourceTree = "<group>"; };
+		F5B48350C0F59F1E536CBB3C /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		7B1EC0D6D213069B38FD57D3 /* NotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookView.swift; sourceTree = "<group>"; };
+		61B4578D817F717908315DD7 /* NotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesView.swift; sourceTree = "<group>"; };
+		21E51A76BD1D04B35D432653 /* SyncView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncView.swift; sourceTree = "<group>"; };
+		0AF93EE869ED238975F785AD /* ThemeAndControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeAndControls.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EC981767C62EA833B107403F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3C9D7F1ECE6B1C2C05B9A223 = {
+			isa = PBXGroup;
+			children = (
+				CC6A140804F390EB618F6366 /* QuadernoCompanion */,
+				5ADE8A4128725EB9150C196B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5ADE8A4128725EB9150C196B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9730C12B890D116AC692E1F /* QuadernoCompanion.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CC6A140804F390EB618F6366 /* QuadernoCompanion */ = {
+			isa = PBXGroup;
+			children = (
+				B6A2CA5EF9649B459053A2D9 /* Info.plist */,
+				382039EAE3932F5FB85EED8F /* Assets.xcassets */,
+				54241D396BA6DD40B901C85C /* QuadernoCompanionApp.swift */,
+				F9F74D7147B97CC475C3FB5A /* Converter */,
+				3F7FC70FD57E951A9D0C4219 /* Models */,
+				830073F54E4931279F2E1805 /* Notebook */,
+				725B86B5E8A2222DBE15434D /* Notes */,
+				A704CBE1FE829532C7819ED6 /* Protocol */,
+				E64EB5B86F5B6A1C3E3C93AC /* Sync */,
+				CF11E607FFF2711C25735767 /* ViewModel */,
+				F3E5B61ACB3D942D0C643D2C /* Views */,
+			);
+			path = QuadernoCompanion;
+			sourceTree = "<group>";
+		};
+		F9F74D7147B97CC475C3FB5A /* Converter */ = {
+			isa = PBXGroup;
+			children = (
+				C40DAD0F220449BA3109BB8C /* A4PdfRenderer.swift */,
+				968A28155C06F35CC5A2CD11 /* EpubToPdfConverter.swift */,
+				77DD9583991526FF8CDDE032 /* PdfCompressor.swift */,
+				7426A91F045AE0CA85C92251 /* WebToPdfConverter.swift */,
+			);
+			path = Converter;
+			sourceTree = "<group>";
+		};
+		3F7FC70FD57E951A9D0C4219 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F0C7330B2DEFCA46E02AD252 /* L10n.swift */,
+				4B9C75D70927375AB5233872 /* QuadernoModels.swift */,
+				8CCE4A63AC3B95B28C0ADAC2 /* SettingsStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		830073F54E4931279F2E1805 /* Notebook */ = {
+			isa = PBXGroup;
+			children = (
+				D2151ADF2B2989CE875FA9E9 /* HyperlinkedNotebookGenerator.swift */,
+			);
+			path = Notebook;
+			sourceTree = "<group>";
+		};
+		725B86B5E8A2222DBE15434D /* Notes */ = {
+			isa = PBXGroup;
+			children = (
+				92537BAA50EBAFD46280E944 /* NotesExtractor.swift */,
+			);
+			path = Notes;
+			sourceTree = "<group>";
+		};
+		A704CBE1FE829532C7819ED6 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				AB9E3970DD3CE0679376090F /* BigUInt.swift */,
+				74E4E0317646734A0007C0C0 /* DeviceConnectivityHelpers.swift */,
+				6485F762D128510D102E8716 /* MultilingualSearch.swift */,
+				D1F59173E1DBF25CE67EA583 /* QuadernoClient.swift */,
+				CEFB36BB1B7F01A48983DB41 /* QuadernoCrypto.swift */,
+				022C09EC6860A70700528512 /* QuadernoDiscovery.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		E64EB5B86F5B6A1C3E3C93AC /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				364F4510B9B5694EE0336765 /* CloudSyncEngine.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		CF11E607FFF2711C25735767 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				990B872AEA460E6111733D05 /* QuadernoViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		F3E5B61ACB3D942D0C643D2C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7217D0A675CD9D71A6935C40 /* ConnectView.swift */,
+				CBDEBF64EF9716DC62080054 /* ConvertView.swift */,
+				F3AFE09F1D32206D7657CD8F /* FilesView.swift */,
+				09E9398487A0954854CA9786 /* LiveColorMonitorView.swift */,
+				F5B48350C0F59F1E536CBB3C /* MainTabView.swift */,
+				7B1EC0D6D213069B38FD57D3 /* NotebookView.swift */,
+				61B4578D817F717908315DD7 /* NotesView.swift */,
+				21E51A76BD1D04B35D432653 /* SyncView.swift */,
+				0AF93EE869ED238975F785AD /* ThemeAndControls.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F762108CA727F0BCD961FC74 /* QuadernoCompanion */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA3E3883E4B4A66E86595080 /* Build configuration list for PBXNativeTarget "QuadernoCompanion" */;
+			buildPhases = (
+				CD691BBBE993DA89463DFB43 /* Sources */,
+				EC981767C62EA833B107403F /* Frameworks */,
+				984AA73C6A3518E356174B49 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuadernoCompanion;
+			productName = QuadernoCompanion;
+			productReference = D9730C12B890D116AC692E1F /* QuadernoCompanion.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		16EEAF57BAFC2A41CAB7C99A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = DB7145DD3603231110CB2F09 /* Build configuration list for PBXProject "QuadernoCompanion" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_TW;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_TW,
+				en,
+				Base,
+			);
+			mainGroup = 3C9D7F1ECE6B1C2C05B9A223;
+			productRefGroup = 5ADE8A4128725EB9150C196B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F762108CA727F0BCD961FC74 /* QuadernoCompanion */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		984AA73C6A3518E356174B49 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				27FAE8F1C5D91A9111578BBB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CD691BBBE993DA89463DFB43 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72BA9109F757EED67C79068E /* A4PdfRenderer.swift in Sources */,
+				FF2B7E9EC60FC65562782AC2 /* EpubToPdfConverter.swift in Sources */,
+				30FA974F0EA42F2A68D2925D /* PdfCompressor.swift in Sources */,
+				EED9B70C9465582B5661B7CC /* WebToPdfConverter.swift in Sources */,
+				D92C9A9779207ABFE3C9BD9E /* L10n.swift in Sources */,
+				12575E806F42804DABD3B71D /* QuadernoModels.swift in Sources */,
+				3CF6A3DF6BD0B0785DCD058D /* SettingsStore.swift in Sources */,
+				24574E4C2422A0163D5118E0 /* HyperlinkedNotebookGenerator.swift in Sources */,
+				28031AB5ACA53C356F65725C /* NotesExtractor.swift in Sources */,
+				74B291B2ECFFC21DEDF92F99 /* BigUInt.swift in Sources */,
+				E57185A908DC6CC8C1D5930B /* DeviceConnectivityHelpers.swift in Sources */,
+				7A5DBAB574A719E9801F2901 /* MultilingualSearch.swift in Sources */,
+				5C38094DAF3DB03F80C75031 /* QuadernoClient.swift in Sources */,
+				0980D6D8F100D23051C41B99 /* QuadernoCrypto.swift in Sources */,
+				A3BEF1CF78830687DAA305D8 /* QuadernoDiscovery.swift in Sources */,
+				D1CEEC74D497816B103B904F /* QuadernoCompanionApp.swift in Sources */,
+				A8B2BB31950F19F430F22CC4 /* CloudSyncEngine.swift in Sources */,
+				0811E9CBBC2297D6ED72ECD1 /* QuadernoViewModel.swift in Sources */,
+				B16BDD5CD948C8AFC9E2C610 /* ConnectView.swift in Sources */,
+				9967A1BBF5585C69310D6C9C /* ConvertView.swift in Sources */,
+				215EFEF4FD74FD616353FB42 /* FilesView.swift in Sources */,
+				F9A3235CDA2FA0823741B6DC /* LiveColorMonitorView.swift in Sources */,
+				48E9CC1F033ECCA00D6B0B75 /* MainTabView.swift in Sources */,
+				F76DD3A270B1F23080522BC5 /* NotebookView.swift in Sources */,
+				BE4D1804604BFB7CB874E9CE /* NotesView.swift in Sources */,
+				578E5508D04E57FB3C62C503 /* SyncView.swift in Sources */,
+				E31890D348A06928293E4249 /* ThemeAndControls.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DA925284BA893A0B7CD58824 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		DE0782D262A66EE774C897C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A61834CFCE19FE57555A45A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 17;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QuadernoCompanion/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.5.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quaderno.companion;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E87D7CEB36F91952591F2518 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 17;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QuadernoCompanion/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.5.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quaderno.companion;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DB7145DD3603231110CB2F09 /* Build configuration list for PBXProject "QuadernoCompanion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA925284BA893A0B7CD58824 /* Debug */,
+				DE0782D262A66EE774C897C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FA3E3883E4B4A66E86595080 /* Build configuration list for PBXNativeTarget "QuadernoCompanion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A61834CFCE19FE57555A45A0 /* Debug */,
+				E87D7CEB36F91952591F2518 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+}
