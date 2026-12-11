@@ -1,0 +1,28 @@
+# macOS / OS files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Android / Gradle
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+*.keystore
+*.jks
+
+# iOS / Xcode
+ios/build/
+ios/Payload/
+ios/*.ipa
+ios/*.log
+DerivedData/
+*.xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# Personal credentials / local exports
+*.pem
+*.epub

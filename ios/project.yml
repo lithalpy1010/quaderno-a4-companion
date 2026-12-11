@@ -1,0 +1,33 @@
+name: QuadernoCompanion
+options:
+  bundleIdPrefix: com.quaderno
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "2.5.2"
+    CURRENT_PROJECT_VERSION: "17"
+    SUPPORTS_MACCATALYST: NO
+targets:
+  QuadernoCompanion:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: QuadernoCompanion
+        excludes:
+          - Info.plist
+    info:
+      path: QuadernoCompanion/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.quaderno.companion
+        PRODUCT_NAME: QuadernoCompanion
+        INFOPLIST_FILE: QuadernoCompanion/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
