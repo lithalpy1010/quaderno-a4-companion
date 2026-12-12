@@ -2,12 +2,20 @@ name: Build & Release Quaderno A4 Companion (Android + iOS)
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '發佈到 GitHub Release 的 Tag（例如 v2.5.2；留空則只編譯不發佈）'
+        required: false
+        default: ''
   push:
     branches: [ main, master ]
     tags: [ 'v*' ]
 
 permissions:
   contents: write
+
+env:
+  VERSION: ${{ (github.event_name == 'workflow_dispatch' && inputs.release_tag) || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || format('dev-{0}', github.run_number) }}
 
 jobs:
   build-android:
@@ -32,14 +40,15 @@ jobs:
         working-directory: android
         run: |
           gradle testDebugUnitTest assembleDebug --no-daemon --console=plain
-          cp app/build/outputs/apk/debug/app-debug.apk ../QuadernoCompanion-v2.5.2.apk
-          ls -lh ../QuadernoCompanion-v2.5.2.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "../QuadernoCompanion-${VERSION}.apk"
+          ls -lh "../QuadernoCompanion-${VERSION}.apk"
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: QuadernoCompanion-Android-v2.5.2-apk
-          path: QuadernoCompanion-v2.5.2.apk
+          name: QuadernoCompanion-Android-${{ env.VERSION }}-apk
+          path: QuadernoCompanion-${{ env.VERSION }}.apk
+          if-no-files-found: error
 
   build-ios:
     runs-on: macos-15-intel
@@ -78,36 +87,42 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/QuadernoCompanion.app Payload/
-          zip -r -9 ../QuadernoCompanion-iOS-v2.5.2-unsigned.ipa Payload
-          ls -lh ../QuadernoCompanion-iOS-v2.5.2-unsigned.ipa
+          zip -r -9 "../QuadernoCompanion-iOS-${VERSION}-unsigned.ipa" Payload
+          ls -lh "../QuadernoCompanion-iOS-${VERSION}-unsigned.ipa"
 
       - name: Upload iOS IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: QuadernoCompanion-iOS-v2.5.2-unsigned-ipa
-          path: QuadernoCompanion-iOS-v2.5.2-unsigned.ipa
+          name: QuadernoCompanion-iOS-${{ env.VERSION }}-unsigned-ipa
+          path: QuadernoCompanion-iOS-${{ env.VERSION }}-unsigned.ipa
+          if-no-files-found: error
 
   publish-release:
     needs: [ build-android, build-ios ]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     runs-on: ubuntu-latest
     steps:
       - name: Download Android APK
         uses: actions/download-artifact@v4
         with:
-          name: QuadernoCompanion-Android-v2.5.2-apk
+          name: QuadernoCompanion-Android-${{ env.VERSION }}-apk
           path: release-assets
 
       - name: Download iOS IPA
         uses: actions/download-artifact@v4
         with:
-          name: QuadernoCompanion-iOS-v2.5.2-unsigned-ipa
+          name: QuadernoCompanion-iOS-${{ env.VERSION }}-unsigned-ipa
           path: release-assets
+
+      - name: Verify Release Assets
+        run: ls -lh release-assets
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.VERSION }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
-            release-assets/QuadernoCompanion-v2.5.2.apk
-            release-assets/QuadernoCompanion-iOS-v2.5.2-unsigned.ipa
+            release-assets/QuadernoCompanion-${{ env.VERSION }}.apk
+            release-assets/QuadernoCompanion-iOS-${{ env.VERSION }}-unsigned.ipa
